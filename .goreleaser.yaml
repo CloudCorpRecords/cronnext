@@ -1,0 +1,19 @@
+# goreleaser-style release layout for cronnext.
+# Used at publish time; not needed for local builds (go build ./...).
+version: 2
+project_name: cronnext
+builds:
+  - id: cronnext
+    main: .
+    binary: cronnext
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    env: [CGO_ENABLED=0]
+archives:
+  - id: default
+    builds: [cronnext]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+checksum:
+  name_template: checksums.txt
+release:
+  draft: false
